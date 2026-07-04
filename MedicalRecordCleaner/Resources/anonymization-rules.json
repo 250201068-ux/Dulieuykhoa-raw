@@ -1,0 +1,162 @@
+[
+  {
+    "Name": "PatientName",
+    "Keywords": [ "Họ và tên", "Họ tên", "Tên bệnh nhân", "Tên BN", "Patient name" ],
+    "Pattern": "(?:Họ\\s*(?:và\\s*)?tên|Tên\\s*(?:bệnh\\s*nhân|BN|đầy\\s*đủ)|Patient\\s*[Nn]ame|Full\\s*[Nn]ame|H\\.?\\s*tên)\\s*[:\\-–—]?[ \\t]*([^\\n\\r]{2,80})",
+    "Replacement": "Họ và tên: {{CASE}}",
+    "UsePatientCase": true
+  },
+  {
+    "Name": "StudentPatientHeader",
+    "Keywords": [],
+    "Pattern": "^(\\p{Lu}[\\p{Lu} ]{4,60})\\s+\\d{7,12}\\s*[–\\-]\\s*\\p{Lu}\\d{4}\\p{Lu}\\s*$",
+    "Replacement": "",
+    "UsePatientCase": false
+  },
+  {
+    "Name": "VietnameseBareNameLine",
+    "Keywords": [],
+    "Pattern": "^(\\p{Lu}\\p{Ll}+(?:\\s+\\p{Lu}\\p{Ll}+){2,3})\\s*$",
+    "Replacement": "",
+    "UsePatientCase": false
+  },
+  {
+    "Name": "VietnameseTitleCaseName",
+    "Keywords": [],
+    "Pattern": "^(\\p{Lu}\\p{Ll}{2,}(?:\\s+\\p{Lu}\\p{Ll}{2,})+)\\s*$",
+    "Replacement": "",
+    "UsePatientCase": false
+  },
+  {
+    "Name": "PatientID",
+    "Keywords": [ "Mã bệnh nhân", "Mã BN", "Patient ID", "PID" ],
+    "Pattern": "(?:Mã\\s*(?:bệnh\\s*nhân|BN|số|NB)|Patient\\s*ID|PID|Số\\s*(?:thẻ|ID))\\s*[:\\-–]?[ \\t]*([^\\n\\r]{1,30})",
+    "Replacement": "Mã bệnh nhân: [ẨN DANH]"
+  },
+  {
+    "Name": "MedicalRecordNumber",
+    "Keywords": [ "Số hồ sơ", "Số bệnh án", "Mã bệnh án", "MRN", "Số BA", "Số HS" ],
+    "Pattern": "(?:Số\\s*(?:hồ\\s*sơ|bệnh\\s*án|BA|HS|lưu\\s*trữ)|Mã\\s*(?:bệnh\\s*án|BA|hồ\\s*sơ)|Medical\\s*[Rr]ecord(?:\\s*[Nn]umber)?|MRN|No\\.?\\s*BA)\\s*[:\\-–\\/]?[ \\t]*([^\\n\\r]{1,30})",
+    "Replacement": "Số bệnh án: [ẨN DANH]"
+  },
+  {
+    "Name": "MedicalRecordDate",
+    "Keywords": [ "Ngày làm bệnh án", "Ngày lập bệnh án", "Ngày lập hồ sơ" ],
+    "Pattern": "(?:Ngày\\s*(?:làm|viết|lập|tạo)\\s*(?:bệnh\\s*án|hồ\\s*sơ))\\s*[:\\-–]?[ \\t]*([^\\n\\r]{0,40})(?:\\r?\\n[ \\t]*([^\\n\\r]{1,40}))?",
+    "Replacement": "Ngày làm bệnh án: [ẨN DANH]"
+  },
+  {
+    "Name": "InsuranceNumber",
+    "Keywords": [ "Số BHYT", "Bảo hiểm y tế", "BHYT", "Thẻ BHYT" ],
+    "Pattern": "(?:(?:Số\\s*)?BHYT|Bảo\\s*hiểm\\s*y\\s*tế|Thẻ\\s*(?:BHYT|bảo\\s*hiểm)|Insurance\\s*(?:No\\.?|[Nn]umber)?)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{3,40})",
+    "Replacement": "Số BHYT: [ẨN DANH]"
+  },
+  {
+    "Name": "NationalID",
+    "Keywords": [ "CMND", "CCCD", "Chứng minh nhân dân", "Căn cước" ],
+    "Pattern": "(?:(?:Số\\s*)?(?:CMND|CCCD)|Chứng\\s*minh\\s*(?:nhân\\s*dân)?|Căn\\s*cước(?:\\s*công\\s*dân)?|CMT(?:\\s*ND)?|Số\\s*định\\s*danh)\\s*[:\\-–\\/]?[ \\t]*([^\\n\\r]{5,25})",
+    "Replacement": "CCCD/CMND: [ẨN DANH]"
+  },
+  {
+    "Name": "Passport",
+    "Keywords": [ "Hộ chiếu", "Passport" ],
+    "Pattern": "(?:Hộ\\s*chiếu|Passport|[Pp]assport\\s*[Nn]o\\.?)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{5,20})",
+    "Replacement": "Hộ chiếu: [ẨN DANH]"
+  },
+  {
+    "Name": "BirthDate",
+    "Keywords": [ "Ngày sinh", "Năm sinh", "Date of birth", "DOB" ],
+    "Pattern": "(?:Ngày\\s*sinh|Năm\\s*sinh|Sinh\\s*ngày|Date\\s*(?:of\\s*)?[Bb]irth|DOB)\\s*[:\\-–]?[ \\t]*(\\d{1,2}[/\\-.\\s]\\d{0,2}[/\\-.\\s]?\\d{2,4}|\\d{4})",
+    "Replacement": "Ngày sinh: [ẨN DANH]"
+  },
+  {
+    "Name": "Address",
+    "Keywords": [ "Địa chỉ", "Nơi ở", "Nơi cư trú", "Thường trú", "Address" ],
+    "Pattern": "(?:Đ[iị][aạ]\\s*ch(?:ỉ|ị)(?:\\s*(?:thường\\s*trú|hiện\\s*tại|liên\\s*hệ|nhà|cư\\s*trú|nơi\\s*ở))?|đ[iị][aạ]\\s*ch(?:ỉ|ị)(?:\\s*(?:thường\\s*trú|hiện\\s*tại|liên\\s*hệ|nhà|cư\\s*trú|nơi\\s*ở))?|Nơi\\s*(?:ở|cư\\s*trú|thường\\s*trú)|Thường\\s*trú|[Aa]ddress)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{0,200})(?:\\r?\\n[ \\t]*([^\\n\\r]{1,200}))?",
+    "Replacement": "Địa chỉ: [ẨN DANH]"
+  },
+  {
+    "Name": "Occupation",
+    "Keywords": [ "Nghề nghiệp", "Occupation" ],
+    "Pattern": "(?:Nghề\\s*nghiệp|Công\\s*việc|Occupation|Job)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{2,60})",
+    "Replacement": "Nghề nghiệp: [ẨN DANH]"
+  },
+  {
+    "Name": "PhoneNumber",
+    "Keywords": [ "Điện thoại", "SĐT", "Phone", "Mobile", "Tel" ],
+    "Pattern": "(?:(?:Số\\s*)?(?:Điện\\s*thoại|ĐT|SĐT|DT)|Phone|Mobile|Tel)(?:\\s*(?:di\\s*động|cố\\s*định|nhà|liên\\s*hệ))?\\s*[:\\-–]?[ \\t]*((?:\\+84|0)[\\d\\s\\-\\.]{8,14})",
+    "Replacement": "Điện thoại: [ẨN DANH]"
+  },
+  {
+    "Name": "PhoneNumberBare",
+    "Keywords": [],
+    "Pattern": "(?<![\\d\\-])((?:\\+84|0)(?:3[2-9]|5[25689]|7[06-9]|8[1-9]|9[0-9])[\\d\\s\\-]{7,9})(?![\\d\\-])",
+    "Replacement": "[ẨN DANH]"
+  },
+  {
+    "Name": "Email",
+    "Keywords": [ "Email", "E-mail" ],
+    "Pattern": "[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}",
+    "Replacement": "[ẨN DANH]"
+  },
+  {
+    "Name": "FatherName",
+    "Keywords": [ "Tên cha", "Cha", "Father" ],
+    "Pattern": "(?:Tên\\s*cha|Cha(?:\\s*(?:bệnh\\s*nhân|ruột))?|Father(?:'s\\s*name)?)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{2,60})",
+    "Replacement": "Tên cha: [ẨN DANH]"
+  },
+  {
+    "Name": "MotherName",
+    "Keywords": [ "Tên mẹ", "Mẹ", "Mother" ],
+    "Pattern": "(?:Tên\\s*mẹ|Mẹ(?:\\s*(?:bệnh\\s*nhân|ruột))?|Mother(?:'s\\s*name)?)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{2,60})",
+    "Replacement": "Tên mẹ: [ẨN DANH]"
+  },
+  {
+    "Name": "SpouseName",
+    "Keywords": [ "Vợ", "Chồng", "Spouse", "Husband", "Wife" ],
+    "Pattern": "(?:(?:Tên\\s*)?(?:Vợ|Chồng)|Spouse|Husband|Wife)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{2,60})",
+    "Replacement": "Vợ/Chồng: [ẨN DANH]"
+  },
+  {
+    "Name": "EmergencyContact",
+    "Keywords": [ "Người liên hệ", "Liên lạc khẩn cấp", "Emergency contact" ],
+    "Pattern": "(?:Người\\s*(?:liên\\s*hệ|thân|bảo\\s*lãnh|đại\\s*diện)|Liên\\s*lạc\\s*khẩn\\s*cấp|Emergency\\s*[Cc]ontact)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{2,80})",
+    "Replacement": "Người liên hệ: [ẨN DANH]"
+  },
+  {
+    "Name": "DoctorName",
+    "Keywords": [ "Bác sĩ", "BS.", "Doctor", "Physician" ],
+    "Pattern": "(?:Bác\\s*sĩ(?:\\s*(?:trưởng|điều\\s*trị|phụ\\s*trách|phẫu\\s*thuật|khám|chính|CK))?|BS\\.?(?:\\s*TS\\.?)?(?:\\s*CKII?)?|Thầy\\s*thuốc|[Dd]octor|[Pp]hysician|[Ss]urgeon)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{2,80})",
+    "Replacement": "Bác sĩ: [ẨN DANH]"
+  },
+  {
+    "Name": "NurseName",
+    "Keywords": [ "Điều dưỡng", "Y tá", "Nurse" ],
+    "Pattern": "(?:Điều\\s*dưỡng(?:\\s*(?:trưởng|phụ\\s*trách))?|Y\\s*tá|[Nn]urse)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{2,60})",
+    "Replacement": "Điều dưỡng: [ẨN DANH]"
+  },
+  {
+    "Name": "TechnicianName",
+    "Keywords": [ "Kỹ thuật viên", "KTV", "Technician" ],
+    "Pattern": "(?:Kỹ\\s*thuật\\s*viên|KTV|[Tt]echnician)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{2,60})",
+    "Replacement": "KTV: [ẨN DANH]"
+  },
+  {
+    "Name": "DepartmentHead",
+    "Keywords": [ "Trưởng khoa", "Phụ trách khoa" ],
+    "Pattern": "(?:Trưởng\\s*khoa|Phụ\\s*trách\\s*khoa|Head\\s*(?:of\\s*)?[Dd]epartment|Trưởng\\s*phòng)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{2,60})",
+    "Replacement": "Trưởng khoa: [ẨN DANH]"
+  },
+  {
+    "Name": "SignatureLine",
+    "Keywords": [ "Ký tên", "Chữ ký", "Signature" ],
+    "Pattern": "(?:Ký\\s*tên|Chữ\\s*ký|[Ss]ignature|[Ss]igned\\s*[Bb]y)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{2,80})",
+    "Replacement": "Ký tên: [ẨN DANH]"
+  },
+  {
+    "Name": "PrintedBy",
+    "Keywords": [ "In bởi", "Người in", "Printed by" ],
+    "Pattern": "(?:In\\s*bởi|Người\\s*in|[Pp]rinted\\s*[Bb]y|[Pp]repared\\s*[Bb]y)\\s*[:\\-–]?[ \\t]*([^\\n\\r]{2,60})",
+    "Replacement": "Người in: [ẨN DANH]"
+  }
+]
